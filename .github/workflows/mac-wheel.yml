@@ -1,0 +1,23 @@
+name: Mac wheel
+on:
+  push:
+    branches: [ci/mac-wheel]
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: ./.github/workflows/build_mac_wheel
+        with:
+          args: --profile ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-wheel
+          path: target/wheels/*.whl
+          retention-days: 7
